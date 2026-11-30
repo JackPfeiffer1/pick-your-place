@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const {findBest} = require('./assignment.js');
+const names = ['Amir', 'Jack', 'Charbel', 'Julien'];
+const positions = ['A', 'B', 'C', 'D'];
+let ballots = Object.fromEntries(names.map((name, i) => [name, positions.slice(i).concat(positions.slice(0, i))]));
+let result = findBest(names, positions, ballots);
+assert.equal(result.worstRank, 1);
+assert.equal(result.totalRank, 4);
+assert.equal(result.matches.length, 1);
+ballots = Object.fromEntries(names.map(name => [name, positions]));
+result = findBest(names, positions, ballots);
+assert.equal(result.worstRank, 4);
+assert.equal(result.totalRank, 10);
+assert.equal(result.matches.length, 24);
+assert.throws(() => findBest(names, positions, {...ballots, Amir: ['A']}));
+console.log('Assignment tests passed');

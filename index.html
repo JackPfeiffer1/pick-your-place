@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Pick your place</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><span class="brand-mark">P<span>·</span>P</span><span class="brand-name">PICK YOUR PLACE</span><span class="edition">THE FOUR OF US</span></header>
+    <section class="intro"><div class="eyebrow"><span></span> A LITTLE COLLECTIVE DECISION</div><h1>Let’s find<br><em>your place.</em></h1><p>Four people, four positions. Tell us what you’d prefer, and we’ll find a fair fit together.</p></section>
+    <div class="content-grid">
+      <section class="card ballot" aria-labelledby="form-title">
+        <div class="card-heading"><div><span class="step">YOUR BALLOT</span><h2 id="form-title">Make your picks</h2></div><span class="card-icon" aria-hidden="true">✳</span></div>
+        <form id="ballot-form">
+          <label for="name">First, who are you?</label><select id="name" required><option value="">Select your name</option><option>Amir</option><option>Jack</option><option>Charbel</option><option>Julien</option></select>
+          <div class="rank-title"><div><label>Rank the positions</label><p>Choose each position once, from most to least preferred.</p></div></div>
+          <div id="rankings"></div>
+          <button id="submit" type="submit">Submit my ballot</button>
+          <p class="fineprint" id="submit-note">Checking how votes are collected…</p>
+        </form>
+      </section>
+      <aside class="side"><section class="status-card" aria-labelledby="status-title"><div class="status-top"><span class="step">THE GROUP</span><span class="live"><span></span> VOTING</span></div><h2 id="status-title">Better together.</h2><p>Once everyone has voted, we’ll work out the best match for the group.</p><div class="progress-label"><span>Ballots received</span><strong id="progress">— / 4</strong></div><div class="bar"><span id="bar"></span></div><div id="voters" class="voters"></div></section><section class="how"><span class="step">HOW IT WORKS</span><div><b>01</b><p>Put the positions in your preferred order.</p></div><div><b>02</b><p>Everyone gets one counted ballot.</p></div><div><b>03</b><p>We find the fairest possible assignment.</p></div></section></aside>
+    </div>
+    <section id="results" class="results" hidden aria-live="polite"></section>
+    <p id="message" role="status" aria-live="polite"></p>
+    <footer><span>PICK YOUR PLACE</span><span>MADE FOR FOUR</span></footer>
+  </main><script src="assignment.js" defer></script><script src="app.js" defer></script>
+</body></html>
